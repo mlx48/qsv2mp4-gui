@@ -16,18 +16,32 @@
 - 进度条 + 成功/失败计数 + 实时日志区
 - 后台线程执行转换，界面不卡死
 
-## 运行环境
+## 下载安装（macOS）
 
-- 操作系统：当前仅打包 **macOS**（arm64）；Windows / Android 为后续规划
-- 运行依赖：
-  - Python 3.10+（打包后无需用户安装）
-  - 系统已安装 `ffmpeg` 与 `ffprobe`：`brew install ffmpeg`
+在 [Releases](../../releases) 下载 `QSV2MP4-macos.dmg`：
+
+1. 挂载 dmg，把 `QSV2MP4.app` 拖入「应用程序（Applications）」；
+2. 首次打开若提示“无法验证开发者 / 已损坏”，请在 `QSV2MP4.app` 上**右键 → 打开**，
+   或在终端执行：
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/QSV2MP4.app
+   ```
+3. 应用已**内嵌 `ffmpeg` / `ffprobe`**，无需单独安装。
+
+> 说明：当前安装包构建于 **Apple Silicon（arm64）macOS**；内嵌的 ffmpeg 为 x86_64
+> 静态构建，经 **Rosetta 2** 运行。首次启动若系统提示安装 Rosetta，请同意安装。
+> 应用未做 Apple 开发者签名与公证，仅建议在本人设备上学习研究使用。
+
+## 运行环境（源码）
+
+- 操作系统：当前仅提供 **macOS** 安装包；Windows / Android 暂不可用（见文末矩阵）
+- 运行依赖：内嵌静态 `ffmpeg` / `ffprobe`；源码开发态可使用系统 ffmpeg（`brew install ffmpeg`）
 - GUI 基于 Python 标准库 `tkinter`，**运行期无第三方 Python 依赖**
 
 ## 从源码运行
 
 ```bash
-# 需先具备 ffmpeg / ffprobe
+# 需先具备 ffmpeg / ffprobe（开发态）
 python3 app.py
 ```
 
@@ -36,9 +50,12 @@ python3 app.py
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install pyinstaller
+# 将静态 ffmpeg / ffprobe 放入 vendor/ 后随包打入
 .venv/bin/pyinstaller --windowed --noconfirm --name QSV2MP4 \
+    --add-binary "vendor/ffmpeg:bin" \
+    --add-binary "vendor/ffprobe:bin" \
     --collect-submodules qsv_engine app.py
-# 产物：dist/QSV2MP4.app
+# 产物：dist/QSV2MP4.app；再用 hdiutil 打包为 .dmg
 ```
 
 ## 目录结构
@@ -74,9 +91,9 @@ qsv2mp4-app/
 
 | 端 | 状态 | 说明 |
 |---|---|---|
-| macOS | ✅ 已可打包运行 | PyInstaller 生成 `.app` |
-| Windows | ⏳ 规划中 | 需在 Windows 环境用同一套源码打包，或另行选型 |
-| Android | ⏳ 规划中 | tkinter 无法用于安卓，需更换跨端框架（如 Tauri / Flutter）并替换移动端 ffmpeg 方案 |
+| macOS | ✅ 已提供 dmg 安装包 | PyInstaller 打包 `.app` + hdiutil 生成 dmg，内嵌静态 ffmpeg |
+| Windows | ❌ 暂不可用 | PyInstaller 不支持 macOS→Windows 交叉编译；需在 Windows 环境（或 Wine）中用同一源码打包 exe |
+| Android | ❌ 暂不可用 | 当前界面为 Python tkinter，无法编译为 APK；需改用 Kotlin 原生或 Flutter 等框架重写界面（含屏幕适配），并配套安卓 ffmpeg 方案与 JDK/SDK/NDK 构建环境 |
 
 ## 免责声明摘要
 

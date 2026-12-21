@@ -12,10 +12,25 @@ import threading
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 
-# 从 Finder / .app 启动时 PATH 可能不含 Homebrew，兜底补上常见 ffmpeg 位置
-for _bin in ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"):
-    if _bin not in os.environ.get("PATH", ""):
-        os.environ["PATH"] = _bin + ":" + os.environ.get("PATH", "")
+# ffmpeg / ffprobe 查找顺序：打包内置 bin → 源码开发目录 vendor → 系统 PATH
+def _resource_base() -> str:
+    return getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+
+_base = _resource_base()
+_exec_dir = os.path.dirname(os.path.abspath(sys.executable))
+_candidate_bins = [
+    os.path.join(_base, "bin"),                                   # PyInstaller _MEIPASS/bin
+    os.path.normpath(os.path.join(_exec_dir, "..", "Frameworks", "bin")),  # .app/Contents/Frameworks/bin
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"),     # 开发态
+    "/opt/homebrew/bin",
+    "/usr/local/bin",
+    "/usr/bin",
+]
+
+# 按优先级顺序拼装，避免循环 prepend 造成顺序反转
+_existing = [p for p in os.environ.get("PATH", "").split(os.pathsep) if p]
+_priority = [d for d in _candidate_bins if os.path.isdir(d)]
+os.environ["PATH"] = os.pathsep.join(_priority + [p for p in _existing if p not in _priority])
 
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
