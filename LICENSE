@@ -1,0 +1,66 @@
+================================================================================
+一、原始引擎代码许可（MIT License）
+================================================================================
+
+本仓库中的底层 QSV 解析与转换引擎（qsv_engine.py）改编自：
+
+    上游项目：https://github.com/Rock3Yu/qsv2mp4
+    原作者：  Rock YU
+    原始许可：MIT License
+    版权：    Copyright (c) 2026 Rock YU
+
+按 MIT License 要求，原始版权声明与下列许可声明在所有副本或实质性
+部分中予以保留：
+
+    MIT License
+
+    Copyright (c) 2026 Rock YU
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+================================================================================
+二、本衍生作品附加条款（GUI 封装与文档部分）
+================================================================================
+
+除上述 MIT 许可所覆盖的原始引擎代码外，本仓库新增的图形界面封装
+（app.py）及配套文档，按下列附加条款发布：
+
+1. 本仓库**仅用于技术学习与研究目的**，不向任何个人或组织授予将其
+   用于实际使用、生产环境、商业用途、公开分发、二次分发或集成进
+   其他产品的权利。
+2. 任何人不得将本仓库（含其衍生安装包）用于破解、绕过版权保护措施，
+   或传播未经授权的受版权保护内容。
+3. 若你所在司法辖区不允许上述限制，或你的使用行为违反当地法律法规，
+   请立即停止使用并删除全部副本。
+
+================================================================================
+三、免责声明（DISCLAIMER）
+================================================================================
+
+本工具涉及对特定加密视频容器格式的解析，可能与著作权法、技术措施
+保护相关规定相关联。使用本仓库前，请你自行确认：
+
+- 你对所处理的每一个文件拥有合法权利（本人合法持有、已获权利人
+  授权，或属于可合法处理的范围）；
+- 你的使用行为符合你所在地的法律法规。
+
+本仓库发布者**不鼓励、不协助、不纵容**任何侵犯著作权、绕过 DRM/
+版权保护措施的行为；对于因使用本仓库而引发的任何直接或间接索赔、
+损失、法律责任或其他后果，发布者在法律允许的最大范围内概不承担
+责任。原始引擎按“现状（AS IS）”提供，不提供任何明示或默示担保。
